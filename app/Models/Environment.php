@@ -81,17 +81,17 @@ class Environment extends BaseModel
 
     public function isEmpty()
     {
-        return $this->applications()->count() == 0 &&
-            $this->redis()->count() == 0 &&
-            $this->postgresqls()->count() == 0 &&
-            $this->mysqls()->count() == 0 &&
-            $this->keydbs()->count() == 0 &&
-            $this->dragonflies()->count() == 0 &&
-            $this->clickhouses()->count() == 0 &&
-            $this->mariadbs()->count() == 0 &&
-            $this->mongodbs()->count() == 0 &&
-            $this->sqlites()->count() == 0 &&
-            $this->services()->count() == 0;
+        return $this->applications()->doesntExist() &&
+            $this->redis()->doesntExist() &&
+            $this->postgresqls()->doesntExist() &&
+            $this->mysqls()->doesntExist() &&
+            $this->keydbs()->doesntExist() &&
+            $this->dragonflies()->doesntExist() &&
+            $this->clickhouses()->doesntExist() &&
+            $this->mariadbs()->doesntExist() &&
+            $this->mongodbs()->doesntExist() &&
+            $this->sqlites()->doesntExist() &&
+            $this->services()->doesntExist();
     }
 
     public function environment_variables()
